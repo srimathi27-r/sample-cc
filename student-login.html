@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500&display=swap');
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Roboto', Arial, sans-serif;
+            overflow: hidden;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            padding: 2.5rem 2.5rem 2rem 2.5rem;
+            width: 370px;
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1.2s cubic-bezier(.39,.575,.565,1) both;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .glass h2 {
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #fff;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 16px rgba(44,83,100,0.3);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #e3e3e3;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.25);
+            color: #222;
+            font-size: 1.08rem;
+            font-family: 'Roboto', Arial, sans-serif;
+            box-shadow: 0 2px 8px rgba(44,83,100,0.08);
+            outline: none;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        .form-group input:focus {
+            background: rgba(255,255,255,0.45);
+            box-shadow: 0 4px 16px rgba(44,83,100,0.18);
+        }
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.15rem;
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 2px 12px rgba(44,83,100,0.18);
+            transition: background 0.2s, transform 0.15s;
+        }
+        .login-btn:hover {
+            background: linear-gradient(90deg, #185a9d 0%, #43cea2 100%);
+            transform: translateY(-2px) scale(1.03);
+        }
+        .register-link {
+            display: block;
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            opacity: 0.85;
+            transition: opacity 0.2s, text-decoration 0.2s;
+        }
+        .register-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        /* Decorative floating shapes */
+        .decor {
+            position: absolute;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .circle1 {
+            top: -80px; left: -80px;
+            width: 180px; height: 180px;
+            background: radial-gradient(circle at 30% 30%, #43cea2 0%, #185a9d 100%);
+            border-radius: 50%;
+            opacity: 0.35;
+            filter: blur(2px);
+        }
+        .circle2 {
+            bottom: -60px; right: -60px;
+            width: 140px; height: 140px;
+            background: radial-gradient(circle at 70% 70%, #ff512f 0%, #dd2476 100%);
+            border-radius: 50%;
+            opacity: 0.28;
+            filter: blur(2px);
+        }
+        .triangle {
+            top: 30px; right: -60px;
+            width: 0; height: 0;
+            border-left: 70px solid transparent;
+            border-right: 70px solid transparent;
+            border-bottom: 120px solid rgba(255,255,255,0.12);
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="decor circle1"></div>
+    <div class="decor circle2"></div>
+    <div class="decor triangle"></div>
+    <div class="glass">
+        <h2>Student Login</h2>
+        <form action="#" method="post" autocomplete="off">
+            <div class="form-group">
+                <label for="student-id">Student ID</label>
+                <input type="text" id="student-id" name="student-id" placeholder="Enter your student ID" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+        <a href="#" class="register-link">Don't have an account? Register</a>
+    </div>
+</body>
+</html>

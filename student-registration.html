@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500&display=swap');
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%), url('https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Roboto', Arial, sans-serif;
+            overflow: hidden;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.22);
+            box-shadow: 0 8px 32px 0 rgba(24, 90, 157, 0.18);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 20px;
+            border: 1.5px solid rgba(67, 206, 162, 0.18);
+            padding: 2.5rem 2.5rem 2rem 2.5rem;
+            width: 420px;
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1.2s cubic-bezier(.39,.575,.565,1) both;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .glass h2 {
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #fff;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 16px rgba(24,90,157,0.18);
+        }
+        .form-group {
+            margin-bottom: 1.3rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #185a9d;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.28);
+            color: #222;
+            font-size: 1.08rem;
+            font-family: 'Roboto', Arial, sans-serif;
+            box-shadow: 0 2px 8px rgba(24,90,157,0.08);
+            outline: none;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            background: rgba(255,255,255,0.45);
+            box-shadow: 0 4px 16px rgba(67,206,162,0.18);
+        }
+        .register-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.15rem;
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 2px 12px rgba(24,90,157,0.18);
+            transition: background 0.2s, transform 0.15s;
+        }
+        .register-btn:hover {
+            background: linear-gradient(90deg, #185a9d 0%, #43cea2 100%);
+            transform: translateY(-2px) scale(1.03);
+        }
+        .login-link {
+            display: block;
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #185a9d;
+            text-decoration: none;
+            font-size: 1rem;
+            opacity: 0.85;
+            transition: opacity 0.2s, text-decoration 0.2s;
+        }
+        .login-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        /* Decorative floating shapes */
+        .decor {
+            position: absolute;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .circle1 {
+            top: -90px; left: -90px;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle at 30% 30%, #43cea2 0%, #185a9d 100%);
+            border-radius: 50%;
+            opacity: 0.32;
+            filter: blur(2px);
+        }
+        .circle2 {
+            bottom: -70px; right: -70px;
+            width: 150px; height: 150px;
+            background: radial-gradient(circle at 70% 70%, #185a9d 0%, #43cea2 100%);
+            border-radius: 50%;
+            opacity: 0.22;
+            filter: blur(2px);
+        }
+        .triangle {
+            top: 40px; right: -70px;
+            width: 0; height: 0;
+            border-left: 80px solid transparent;
+            border-right: 80px solid transparent;
+            border-bottom: 140px solid rgba(24,90,157,0.12);
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="decor circle1"></div>
+    <div class="decor circle2"></div>
+    <div class="decor triangle"></div>
+    <div class="glass">
+        <h2>Student Registration</h2>
+        <form action="#" method="post" autocomplete="off">
+            <div class="form-group">
+                <label for="student-name">Full Name</label>
+                <input type="text" id="student-name" name="student-name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="student-id">Student ID</label>
+                <input type="text" id="student-id" name="student-id" placeholder="Choose a student ID" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <!-- Password fields removed as requested -->
+            <div class="form-group">
+                <label for="course">Course</label>
+                <input type="text" id="course" name="course" placeholder="Enter your course" required>
+            </div>
+            <div class="form-group">
+                <label for="year">Year</label>
+                <select id="year" name="year" required>
+                    <option value="">Select year</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year</option>
+                </select>
+            </div>
+            <button type="submit" class="register-btn">Register</button>
+        </form>
+        <a href="student-login.html" class="login-link">Already have an account? Login</a>
+    </div>
+</body>
+</html>
